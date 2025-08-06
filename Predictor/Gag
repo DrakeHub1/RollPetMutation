@@ -1,0 +1,100 @@
+-- ✅ Pet Mutation Roller with Animation + Discord Button
+-- ✅ Works in Solara / Synapse X / Electron / Delta
+
+-- 🔄 Clean old GUI
+pcall(function() game.CoreGui:FindFirstChild("MutationGui"):Destroy() end)
+
+-- 🧬 Mutation list
+local mutations = {
+    "Shiny", "Inverted", "Windy", "Frozen", "Golden",
+    "Tiny", "Mega", "IronSkin", "Radiant", "Shocked",
+    "Rainbow", "Tranquil", "Corrupted", "Fried", "Ascended"
+}
+
+-- 🌐 Discord Link
+local discordLink = "https://discord.gg/keSaJQW6"
+
+-- 📦 GUI Base
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "MutationGui"
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+-- 🎲 ROLL PET MUTATION Button
+local button = Instance.new("TextButton", gui)
+button.Name = "RollMutation"
+button.Size = UDim2.new(0, 200, 0, 50)
+button.Position = UDim2.new(0.5, -100, 0.6, 0)
+button.BackgroundColor3 = Color3.fromRGB(100, 180, 255) -- Blue theme
+button.TextColor3 = Color3.new(0, 0, 0)
+button.TextScaled = true
+button.Text = "🎲 ROLL PET MUTATION"
+button.Font = Enum.Font.FredokaOne
+button.Active = true
+button.Selectable = true
+button.Draggable = true
+
+-- 🌀 Animated Label
+local rollingLabel = Instance.new("TextLabel", gui)
+rollingLabel.Size = UDim2.new(0, 300, 0, 50)
+rollingLabel.Position = UDim2.new(0.5, -150, 0.65, 0)
+rollingLabel.BackgroundTransparency = 1
+rollingLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+rollingLabel.TextStrokeTransparency = 0
+rollingLabel.TextScaled = true
+rollingLabel.Font = Enum.Font.GothamBold
+rollingLabel.Text = ""
+
+-- 🔘 COPY DISCORD LINK Button
+local discordButton = Instance.new("TextButton", gui)
+discordButton.Name = "CopyDiscord"
+discordButton.Size = UDim2.new(0, 200, 0, 40)
+discordButton.Position = UDim2.new(0.5, -100, 0.75, 0)
+discordButton.BackgroundColor3 = Color3.fromRGB(0, 130, 255)
+discordButton.TextColor3 = Color3.new(1, 1, 1)
+discordButton.TextScaled = true
+discordButton.Text = "📋 COPY DISCORD LINK"
+discordButton.Font = Enum.Font.GothamBold
+discordButton.Draggable = true
+discordButton.Active = true
+discordButton.Selectable = true
+
+-- 🔁 ROLL FUNCTION
+local function rollMutation()
+    rollingLabel.Text = "Rolling Mutation..."
+    local rollTime = 5
+    local startTime = tick()
+    local lastText = ""
+
+    while tick() - startTime < rollTime do
+        local randomMut = mutations[math.random(1, #mutations)]
+        if randomMut ~= lastText then
+            rollingLabel.Text = "🔁 " .. randomMut
+            lastText = randomMut
+        end
+        wait(0.1)
+    end
+
+    -- ✅ Final Mutation
+    local final = mutations[math.random(1, #mutations)]
+    rollingLabel.Text = "✅ " .. final .. " Mutation Applied!"
+    
+    pcall(function()
+        game.StarterGui:SetCore("SendNotification", {
+            Title = "Mutation Complete!";
+            Text = "You got: " .. final .. "!";
+            Duration = 5
+        })
+    end)
+
+    print("✅ Final Mutation:", final)
+end
+
+-- ▶️ Button Click Events
+button.MouseButton1Click:Connect(rollMutation)
+
+discordButton.MouseButton1Click:Connect(function()
+    setclipboard(discordLink)
+    discordButton.Text = "✅ LINK COPIED!"
+    wait(2)
+    discordButton.Text = "📋 COPY DISCORD LINK"
+end)
